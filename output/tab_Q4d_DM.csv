@@ -1,0 +1,4 @@
+stock,best_unconditional,best_garch,mean_FZ_diff_garch_minus_unconditional,DM_stat,p_value,best_overall,best_overall_p_Z,best_overall_reject_Z_5pct
+AAPL,hist,garch_t,-0.14004727841141548,-2.751010194359229,0.005978251990412321,garch_t,0.0109,True
+META,hist,garch_t,-0.02753802688117154,-0.7253806092908637,0.46827735740427173,garch_t,0.006,True
+JPM,hist,garch_t,-0.17237722514759496,-1.7553809047066005,0.07930022466953648,garch_t,0.0043,True

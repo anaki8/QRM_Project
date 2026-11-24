@@ -1,0 +1,7 @@
+stock,model,series,df,Q_LB,p_value
+AAPL,garch_norm,standardized residuals,10,15.296903491227214,0.12160638627278232
+AAPL,garch_norm,squared standardized residuals,8,3.956100867404273,0.8610623021865946
+META,garch_norm,standardized residuals,10,10.260062183284758,0.417981153790551
+META,garch_norm,squared standardized residuals,8,1.3191870151902532,0.9953189441660711
+JPM,garch_norm,standardized residuals,8,6.006152362880285,0.6465426958938403
+JPM,garch_norm,squared standardized residuals,8,4.83734903531172,0.7748106648622723

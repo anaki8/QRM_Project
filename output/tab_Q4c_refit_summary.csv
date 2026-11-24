@@ -1,0 +1,7 @@
+stock,method,refits,nonconverged,inadmissible,near_boundary,used_prior,first_refit_retry
+AAPL,garch_norm,138,0,1,9,1,0
+AAPL,garch_t,138,0,4,8,4,0
+META,garch_norm,138,0,13,35,13,0
+META,garch_t,138,0,2,19,2,0
+JPM,garch_norm,138,0,0,0,0,0
+JPM,garch_t,138,0,0,0,0,0

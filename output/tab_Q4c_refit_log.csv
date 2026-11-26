@@ -303,7 +303,7 @@ date,converged,admissible,boundary,action,stock,method
 2017-02-03,True,True,,accepted,META,garch_norm
 2017-03-07,True,True,,accepted,META,garch_norm
 2017-04-05,True,False,persistence near one,kept prior fit,META,garch_norm
-2017-05-05,True,False,persistence near one,kept prior fit,META,garch_norm
+2017-05-05,True,True,persistence near one,accepted,META,garch_norm
 2017-06-06,True,True,,accepted,META,garch_norm
 2017-07-06,True,True,,accepted,META,garch_norm
 2017-08-04,True,True,,accepted,META,garch_norm
@@ -320,12 +320,12 @@ date,converged,admissible,boundary,action,stock,method
 2018-07-06,True,True,,accepted,META,garch_norm
 2018-08-06,True,False,persistence near one,kept prior fit,META,garch_norm
 2018-09-05,True,False,persistence near one,kept prior fit,META,garch_norm
-2018-10-04,True,False,persistence near one,kept prior fit,META,garch_norm
-2018-11-02,True,False,persistence near one,kept prior fit,META,garch_norm
-2018-12-04,True,True,,accepted,META,garch_norm
-2019-01-07,True,False,alpha1 near zero; persistence near one,kept prior fit,META,garch_norm
-2019-02-06,True,True,,accepted,META,garch_norm
-2019-03-08,True,True,alpha1 near zero; persistence near one,accepted,META,garch_norm
+2018-10-04,True,True,persistence near one,accepted,META,garch_norm
+2018-11-02,True,True,persistence near one,accepted,META,garch_norm
+2018-12-04,True,True,alpha1 near zero,accepted,META,garch_norm
+2019-01-07,True,True,,accepted,META,garch_norm
+2019-02-06,True,False,alpha1 near zero; persistence near one,kept prior fit,META,garch_norm
+2019-03-08,True,True,,accepted,META,garch_norm
 2019-04-08,True,False,alpha1 near zero; persistence near one,kept prior fit,META,garch_norm
 2019-05-08,True,True,alpha1 near zero,accepted,META,garch_norm
 2019-06-07,True,True,,accepted,META,garch_norm
@@ -366,15 +366,15 @@ date,converged,admissible,boundary,action,stock,method
 2022-05-06,True,True,,accepted,META,garch_norm
 2022-06-07,True,True,,accepted,META,garch_norm
 2022-07-08,True,True,,accepted,META,garch_norm
-2022-08-08,True,True,persistence near one,accepted,META,garch_norm
-2022-09-07,True,False,persistence near one,kept prior fit,META,garch_norm
+2022-08-08,True,False,persistence near one,kept prior fit,META,garch_norm
+2022-09-07,True,True,persistence near one,accepted,META,garch_norm
 2022-10-06,True,False,persistence near one,kept prior fit,META,garch_norm
-2022-11-04,True,False,persistence near one,kept prior fit,META,garch_norm
+2022-11-04,True,True,persistence near one,accepted,META,garch_norm
 2022-12-06,True,False,persistence near one,kept prior fit,META,garch_norm
-2023-01-06,True,True,persistence near one,accepted,META,garch_norm
+2023-01-06,True,False,persistence near one,kept prior fit,META,garch_norm
 2023-02-07,True,False,alpha1 near zero; persistence near one,kept prior fit,META,garch_norm
-2023-03-09,True,True,alpha1 near zero; persistence near one,accepted,META,garch_norm
-2023-04-10,True,True,,accepted,META,garch_norm
+2023-03-09,True,False,alpha1 near zero; persistence near one,kept prior fit,META,garch_norm
+2023-04-10,True,True,alpha1 near zero,accepted,META,garch_norm
 2023-05-09,True,True,alpha1 near zero,accepted,META,garch_norm
 2023-06-08,True,True,alpha1 near zero,accepted,META,garch_norm
 2023-07-11,True,True,alpha1 near zero,accepted,META,garch_norm
@@ -462,7 +462,7 @@ date,converged,admissible,boundary,action,stock,method
 2018-11-02,True,True,,accepted,META,garch_t
 2018-12-04,True,False,persistence near one,kept prior fit,META,garch_t
 2019-01-07,True,False,persistence near one,kept prior fit,META,garch_t
-2019-02-06,True,True,alpha1 near zero; persistence near one,accepted,META,garch_t
+2019-02-06,True,False,alpha1 near zero; persistence near one,kept prior fit,META,garch_t
 2019-03-08,True,True,alpha1 near zero,accepted,META,garch_t
 2019-04-08,True,True,alpha1 near zero,accepted,META,garch_t
 2019-05-08,True,True,alpha1 near zero,accepted,META,garch_t
@@ -524,7 +524,7 @@ date,converged,admissible,boundary,action,stock,method
 2024-01-09,True,True,alpha1 near zero,accepted,META,garch_t
 2024-02-08,True,True,,accepted,META,garch_t
 2024-03-11,True,True,omega near zero; alpha1 near zero,accepted,META,garch_t
-2024-04-10,True,True,,accepted,META,garch_t
+2024-04-10,True,True,alpha1 near zero,accepted,META,garch_t
 2024-05-09,True,True,alpha1 near zero,accepted,META,garch_t
 2024-06-10,True,True,alpha1 near zero,accepted,META,garch_t
 2024-07-11,True,True,alpha1 near zero,accepted,META,garch_t

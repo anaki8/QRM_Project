@@ -1,0 +1,1088 @@
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{float}
+\graphicspath{{figures/}}
+
+\geometry{margin=2cm}
+
+\title{Quantitative Risk Management \\ Project 2026}
+\author{Anaki Oviedo, Yasmin Chaqor, Victoria Nene, Edhem Mujcinovic}
+\date{November 2026}
+
+\begin{document}
+
+\maketitle
+%\tableofcontents
+%\newpage
+
+%\section{Stylized Facts}
+
+%\subsection{Log-Returns and Volatility}
+
+%\begin{figure}[H]
+ %   \centering
+    %\includegraphics[width=1\textwidth]{figures/fig_Q1a_returns.png}
+    %\caption{Daily log-returns for AAPL, META and JPM.}
+    %\label{fig:log_returns}
+%\end{figure}
+
+%The volatility rises falls together for all stocks roughly around 2020-2021, during the COVID-19 period, the log-returns becomes very negative in that period. Furthermore around 2025 there is also a small common movement in the log-returns in all stocks even though it is less strong than the COVID-19 one. For AAPL stock, it's volatility was high in 2013 other than that either a co-movement in 209 with META even though META's one was larger. META's had the biggest vriation throughout the whole period alone, 2013, 2016, 2022-2023-2024 and 2026.JPM's movement was pretty stable outside of COVID-19 period and 2025 .
+
+
+
+%\subsection{Autocorrelation and Ljung--Box Tests}
+
+%\begin{figure}[H]
+ %   \centering
+    %\includegraphics[width=1\textwidth]{figures/fig_Q1b_returns.png}
+    %\caption{ACF of returns and squared returns for AAPL, META and JPM.}
+    %\label{fig:ACF}
+%\end{figure}
+
+%\begin{table}[htbp]
+%\centering
+%\scriptsize
+%\setlength{\tabcolsep}{5pt}
+%\begin{tabular}{llccc}
+%\toprule
+%Stock & Series & $Q_{\mathrm{LB}}$ & $\chi^2_{10,0.95}$ & $p$-value \\
+%\midrule
+%AAPL & Returns         & 64.4300   & 18.307 & 0.0000 \\
+%     & Squared returns & 849.2934  & 18.307 & 0.0000 \\
+%\midrule
+%META & Returns         & 19.5762   & 18.307 & 0.0335 \\
+%     & Squared returns & 19.0975   & 18.307 & 0.0390 \\
+%\midrule
+%JPM  & Returns         & 124.2931  & 18.307 & 0.0000 \\
+%     & Squared returns & 2607.4927 & 18.307 & 0.0000 \\
+%\bottomrule
+%\end{tabular}
+%\caption{Ljung--Box test results for returns and squared
+%returns at lag $H=10$.}
+%\label{tab:ljung_box}
+%\end{table}
+
+%Returns seem nearly uncorrelated for the three stocks particularly META's as shown in the autocorrelation function (ACF) of the returns (R$_t$) but when we look at the ACF of the squared returns (R$_t^2$) we can see that for AAPL and JPM that it is not the case since we observe a still high autocorrelation that decays but is strong at the beginning and the Chi squared test confirms it by rejecting the hypothesis of i.i.d at 5\% with for AAPL Q$_LB$ equal to 64.4300 for R$_t$ and 849.2934 for R$_t^2$ and for JPM Q$_LB$ equal to 124.2931 for R$_t$ and 2607.4927 for R$_t^2$, which exceeds the 95\% quantile of 18.307. For META this is not visually very striking however the Chi squared test reject the hypothesis of i.i.d at 5\% with Q$_LB$ equal to 19.5762 for R$_t$ and 19.0975 for R$_t^2$. Return are not independent and volatility is persistent and proves volatility clustering.
+
+
+%\subsection{QQ-Plots and Jarque--Bera Tests}
+
+%\begin{figure}[H]
+ %   \centering
+    %\includegraphics[width=1\textwidth]{figures/fig_Q1c_returns.png}
+    %\caption{QQ-plots of AAPL, META and JPM returns against the normal distribution.}
+    %\label{fig:QQ_plots}
+%\end{figure}
+
+%\begin{table}[htbp]
+%\centering
+%\scriptsize
+%\setlength{\tabcolsep}{5pt}
+%\begin{tabular}{lccc}
+%\toprule
+%Stock & JB Statistic & %$\chi^2_{2,0.95}$ & $p$-value \\
+%\midrule
+%AAPL & 6590.6140  & 5.9915 & $0.000$ \\
+%META & 84216.0510 & 5.9915 & $0.000$ \\
+%JPM  & 23655.8191 & 5.9915 & $0.000$ \\
+%\bottomrule
+%\end{tabular}
+%\caption{Jarque--Bera normality test results.}
+%\label{tab:jarque_bera}
+%\end{table}
+
+%Under null-hypothesis the data are i.i.d normal. For all three stocks we reject the null hypothesis. AAPL has JB statistic of 6590.6140, META has JB statistic of 84216.0510 and JPM has JB statistic of 23655.8191, which all exceed the 95\% quantile of the chi squared of 5.9915. We can also see in the QQ-plot that it has a shape S with some outliers whihc isn't compatible with the normal distribution however we can't state anything about i.i.d distribution.
+
+%\section{Single-Window VaR and ES Estimates}
+
+
+%\subsection{Historical Simulation, Gaussian Model, Student-t Model}
+
+%\begin{table}[htbp]
+%\centering
+%\scriptsize
+%\setlength{\tabcolsep}{3pt}
+%\begin{tabular}{lccccccc}
+%\toprule
+%Stock & $\alpha$ & VaR$_{\mathrm{hist}}$ & ES$_{\mathrm{hist}}$
+%& VaR$_{\mathrm{gauss}}$ & ES$_{\mathrm{gauss}}$
+%& VaR$_{\mathrm{student}}$ & ES$_{\mathrm{student}}$ \\
+%\midrule
+%AAPL & 0.975 & 0.029007 & 0.049743 & 0.030675 & 0.036733 & 0.029466 & 0.042487 \\
+%AAPL & 0.990 & 0.038878 & 0.073891 & 0.036549 & 0.041983 & 0.039929 & 0.055553 \\
+%\midrule
+%META & 0.975 & 0.042346 & 0.055957 & 0.047198 & 0.056690 & 0.045408 & 0.063511 \\
+%META & 0.990 & 0.053480 & 0.065295 & 0.056403 & 0.064916 & 0.060343 & 0.081375 \\
+%\midrule
+%JPM  & 0.975 & 0.023833 & 0.029208 & 0.021980 & 0.026366 & 0.022441 & 0.029866 \\
+%JPM  & 0.990 & 0.027780 & 0.035363 & 0.026233 & 0.030167 & 0.028891 & 0.036936 \\
+%\bottomrule
+%\end{tabular}
+%\caption{Single-window VaR and ES estimates across the three methods.}
+%\label{tab:var_es}
+%\end{table}
+
+%\begin{table}[htbp]
+%\centering
+%\scriptsize
+%\begin{tabular}{lccc}
+%\toprule
+%Stock & AAPL & META & JPM \\
+%\midrule
+%$\hat{\nu}$ & 4.1324 & 4.6793 & 6.4827 \\
+%\bottomrule
+%\end{tabular}
+%\caption{Estimated degrees of freedom of the Student-$t$ distributions.}
+%\label{tab:student_df}
+%\end{table}
+
+%Lower degrees of freedom means heavier tails to account for uncertainty when estimating the variance from sample size. In this case JPM has the highest degree of freedom and AAPL the lowest, which means that we assign higher probabilty to extreme values to JPM.
+
+%\subsection{Density Comparison and VaR Estimates}
+
+%\begin{figure}[H]
+ %   \centering
+    %\includegraphics[width=1.025\textwidth]{figures/fig_Q2d_returns.png}
+    %\caption{Gaussian, Student fitted densities and empirical histograms for AAPL, META and JPM.}
+   % \label{fig:densities}
+%\end{figure}
+
+
+
+
+%\section{Backtesting}
+
+%\subsection{VaR Backtesting, Coverage and Independence}
+
+%\subsection{Acerbi--Szekely Z Test}
+%\subsection{Fissler--Ziegel Score and Diebold--Mariano Test}
+
+
+% =====================================================================
+% Sections 1-3 of the report. Needs: booktabs, amsmath, float (for [H]).
+% Numbers come from the notebook outputs (Project_template_d14ee6.ipynb).
+% Bold p-values = rejection at the 5% level; "<0.001" = below 0.001.
+% =====================================================================
+
+\section*{Introduction}
+
+This report studies one-day-ahead market risk for AAPL, META and JPM using daily log-returns from 2 January 2013 to 30 June 2026 (3,392 observations). After documenting the stylized facts (Q1), we compare historical, Gaussian and Student-t VaR/ES on a single window (Q2) and in a rolling 504-day backtest of 2,888 forecasts from January 2015 (Q3). We then add an AR–GARCH(1,1) model with Gaussian and Student-t innovations (Q4) and a linear quantile regression (Q5), and finish with an extreme-value analysis of the tail at the 99.9\% level (Q6) and a recommendation (Q7). Methods are compared with Kupiec and Christoffersen tests, the Acerbi–Székely Z test, the pinball and Fissler–Ziegel scores, and Diebold–Mariano tests. Throughout, losses are L$_t$ = $-$R$_t$, tests are at the 5\% level, and results are reported in log-loss units unless stated otherwise. 
+
+\section{Stylized Facts}
+
+\subsection{Log-Returns and Volatility}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/fig_Q1a_returns.png}
+    \caption{Daily log-returns for AAPL, META and JPM.}
+    \label{fig:log_returns}
+\end{figure}
+
+
+\textbf{Common movements.} The clearest common episode of increased volatility is the COVID-19 crash in early 2020: the three series show their widest swings at the same time, in both directions. A milder common increase appears in 2025, most visibly for AAPL. Volatility then falls back for all three, so periods of calm and of turbulence are shared by the stocks, even if the size of the moves differs.
+
+
+\textbf{Stock-specific movements.} META exhibits several isolated extreme movements that are not
+observed in AAPL or JPM at the same time, particularly in
+2013, 2018, 2022 and 2023. AAPL also experiences occasional sharp
+movements independently of the other two stocks. JPM is the calmest stock outside the 2020 episode.
+
+\subsection{Autocorrelation and Ljung--Box Tests}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/fig_Q1b_returns.png}
+    \caption{ACF of returns and squared returns for AAPL, META and JPM (dashed: 95\% band $\pm 1.96/\sqrt{n}$).}
+    \label{fig:ACF}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llccc}
+\toprule
+Stock & Series & $Q_{\mathrm{LB}}$ & $\chi^2_{10,0.95}$ & $p$-value \\
+\midrule
+AAPL & Returns         & 64.43   & 18.307 & \textbf{$<$0.001} \\
+     & Squared returns & 849.29  & 18.307 & \textbf{$<$0.001} \\
+\midrule
+META & Returns         & 19.58   & 18.307 & \textbf{0.034} \\
+     & Squared returns & 19.10   & 18.307 & \textbf{0.039} \\
+\midrule
+JPM  & Returns         & 124.29  & 18.307 & \textbf{$<$0.001} \\
+     & Squared returns & 2607.49 & 18.307 & \textbf{$<$0.001} \\
+\bottomrule
+\end{tabular}
+\caption{Ljung--Box test ($H=10$) on returns and squared returns.}
+\label{tab:ljung_box}
+\end{table}
+
+\textbf{Returns.} The autocorrelations of $R_t$ are small as we can see in the first row of plots. The Ljung--Box test nevertheless rejects at 5\% for all three stocks (META only marginally, $p=0.034$). The $\chi^2_{10}$ reference is derived under an i.i.d.\ null and is not valid under volatility clustering, so these rejections, especially JPM's $Q_{\mathrm{LB}}=124$.
+
+\textbf{Squared returns.} For AAPL and JPM the ACF of $R_t^2$ is positive at every lag and visibly decays slowly and most lags are outside the band for AAPL and all lags are for JPM. Regarding their Ljung-Box statistic, $Q_{\mathrm{LB}}=849$ and $2607$ are far above the critical value 18.3. For META the ACF of $R_t^2$ is weak (1 lag outside the band, $Q_{\mathrm{LB}}=19.1$, $p=0.039$). This does not mean that META has no volatility clustering: its squared returns are dominated by a handful of extreme days (Section 1.1), which inflates the variance of $R_t^2$ and shrinks its sample autocorrelations; the Ljung--Box test on $R_t^2$ also requires $\mathbb E[R_t^4]<\infty$, which is doubtful for such heavy tails (Question~6).
+
+\textbf{Why an i.i.d.\ model is a bad description.} Under an i.i.d.\ model every function of $R_t$, in particular $R_t^2$, would be uncorrelated across days. Uncorrelated is not the same as independent: the ACF of $R_t$ is close to zero, yet $R_t^2$ is strongly autocorrelated for AAPL and JPM, so large moves tend to follow large moves and small moves follow small ones (volatility clustering). The conditional variance of $R_t$ therefore changes through time, which an i.i.d.\ model with a constant distribution cannot reproduce. For risk measurement this matters directly: a static VaR is too low when a calm period turns turbulent and too high when it calms down again, and exceptions will cluster (Question~3).
+
+\subsection{QQ-Plots and Jarque--Bera Tests}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/fig_Q1c_returns.png}
+    \caption{QQ-plots of AAPL, META and JPM returns against the normal distribution.}
+    \label{fig:QQ_plots}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccc}
+\toprule
+Stock & JB statistic & $\chi^2_{2,0.95}$ & $p$-value \\
+\midrule
+AAPL & 6590.61  & 5.9915 & \textbf{$<$0.001} \\
+META & 84216.05 & 5.9915 & \textbf{$<$0.001} \\
+JPM & 23655.82 & 5.9915 & \textbf{$<$0.001} \\
+\bottomrule
+\end{tabular}
+\caption{Jarque--Bera normality test.}
+\label{tab:jarque_bera}
+\end{table}
+
+The null hypothesis of the Jarque--Bera test is that the returns are i.i.d.\ normal, so that their skewness is 0 and their kurtosis is 3; the statistic $JB=\frac n6\bigl(b^2+\frac14(\hat\kappa-3)^2\bigr)$ is compared with a $\chi^2_2$. It is far above the 95\% quantile 5.99 for all three stocks ($p<0.001$). The QQ-plots suggest heavier tails than the Gaussian distribution, while the large Jarque–Bera statistics indicate a strong departure from normality, i.e.\ extreme returns are much more frequent than under a normal law, in both directions, with META's most extreme points far from the line.
+
+The rejection says that ``i.i.d.\ normal'' is wrong, but not which of the two assumptions fails. Since the returns are not independent (Section~1.2), the heavy tails of the \emph{unconditional} distribution can come, at least in part, from volatility clustering: a mixture of calm and turbulent periods has excess kurtosis even if the daily return is conditionally normal. Question~4 separates the two explanations.
+
+
+\section{Single-Window VaR and ES Estimates}
+
+\subsection{Historical Simulation, Gaussian Model, Student-$t$ Model}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccccc}
+\toprule
+Stock & $\alpha$ & VaR$_{\mathrm{hist}}$ & ES$_{\mathrm{hist}}$
+& VaR$_{\mathrm{gauss}}$ & ES$_{\mathrm{gauss}}$
+& VaR$_{\mathrm{student}}$ & ES$_{\mathrm{student}}$ \\
+\midrule
+AAPL & 0.975 & 0.029007 & 0.049743 & 0.030675 & 0.036733 & 0.029466 & 0.042487 \\
+AAPL & 0.990 & 0.038878 & 0.073891 & 0.036549 & 0.041983 & 0.039929 & 0.055553 \\
+\midrule
+META & 0.975 & 0.042346 & 0.055957 & 0.047198 & 0.056690 & 0.045408 & 0.063511 \\
+META & 0.990 & 0.053480 & 0.065295 & 0.056403 & 0.064916 & 0.060343 & 0.081375 \\
+\midrule
+JPM  & 0.975 & 0.023833 & 0.029208 & 0.021980 & 0.026366 & 0.022441 & 0.029866 \\
+JPM  & 0.990 & 0.027780 & 0.035363 & 0.026233 & 0.030167 & 0.028891 & 0.036936 \\
+\bottomrule
+\end{tabular}
+\caption{Single-window (first 504 losses) VaR and ES estimates, in log-loss units.}
+\label{tab:var_es}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{lccc}
+\toprule
+Stock & AAPL & META & JPM \\
+\midrule
+$\hat{\nu}$ & 4.13 & 4.68 & 6.48 \\
+\bottomrule
+\end{tabular}
+\caption{Estimated degrees of freedom of the Student-$t$ fits.}
+\label{tab:student_df}
+\end{table}
+
+\textbf{Degrees of freedom.} A Student-$t$ density decays like a power law $|x|^{-(\nu+1)}$, so only moments of order smaller than $\nu$ exist, and a smaller $\hat\nu$ means a heavier tail. The fits give $\hat\nu=4.13$ (AAPL), $4.68$ (META) and $6.48$ (JPM): the variance exists in all three cases ($\hat\nu>2$). JPM's first window is the closest to Gaussian, which is why its $\hat\nu$ is the largest. Since \texttt{scipy.stats.t.fit} can stop at a local optimum, every Student-$t$ fit (here, in Question~3 and in Question~6) is re-started from $\nu_0\in\{4,10\}$ and the solution with the highest log-likelihood is kept.
+
+\textbf{Estimates.} Historical simulation gives the largest ES for AAPL ($0.0497$ against $0.0367$ for the Gaussian and $0.0425$ for the Student-$t$): The first estimation window contains an extreme loss in 2013, which strongly influences the historical ES estimate, whereas the Gaussian fit smooths it away. The Gaussian ES is the smallest in five of the six cases (META at 97.5\% is the exception, where historical simulation is marginally lower), and the Student-$t$ ES is the largest for META and JPM.
+
+\subsection{Density Comparison and VaR Estimates}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.025\textwidth]{figures/fig_Q2d_returns.png}
+    \caption{Gaussian and Student-$t$ fitted densities, empirical histograms and the VaR estimates (dashed: 97.5\%, dotted: 99\%) for AAPL, META and JPM.}
+    \label{fig:densities}
+\end{figure}
+
+\textbf{Ordering of the VaR estimates.} At 97.5\% the three estimates are close, and their order differs across stocks: historical $<$ Student-$t$ $<$ Gaussian for AAPL and META, but Gaussian $<$ Student-$t$ $<$ historical for JPM. At 99\% the spread widens and the Student-$t$ VaR is the largest for all three stocks (0.0399, 0.0603, 0.0289), with the Gaussian VaR the smallest for AAPL and JPM and historical simulation the smallest for META.
+
+\textbf{Match with the densities.} The Student-$t$ distribution has heavier tails than the Gaussian distribution, meaning that it assigns more probability to extreme losses. However, this does not necessarily lead to a higher VaR at every confidence level. For AAPL and META, the Gaussian VaR is higher at 97.5\%, whereas the Student-$t$ VaR becomes higher at 99\%. This means that the ordering of the two VaR estimates reverses somewhere between these confidence levels. The historical VaR is based directly on observed losses rather than a fitted distribution, which explains why its position relative to the other estimates varies across stocks.
+
+
+\section{Backtesting}
+
+All three methods are re-estimated every day on the 504 losses preceding the forecast day. The evaluation covers $n=2888$ forecast days, which gives $n(1-\alpha)=72.2$ expected exceptions at 97.5\% and $28.88$ at 99\%. All tests are at the 5\% level. The Acerbi--Sz\'ekely simulations use $M=10\,000$ samples and the seed 0, and the Diebold--Mariano test uses a Newey--West standard error with 10 lags. The combined tables with the models of Questions~4 and~5 are in the appendix.
+
+\subsection{VaR Backtesting, Coverage and Independence}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Stock & Method & Exc. & Exp. & Hit (\%) & Kupiec & Indep. & Cond.\ cov. & Pinball (bp) \\
+\midrule
+AAPL & Historical  & 86  & 72.2 & 2.98 & 0.110 & \textbf{0.004} & \textbf{0.005} & 13.60 \\
+     & Gaussian    & 105 & 72.2 & 3.64 & \textbf{$<$0.001} & \textbf{$<$0.001} & \textbf{$<$0.001} & 13.75 \\
+     & Student-$t$ & 103 & 72.2 & 3.57 & \textbf{$<$0.001} & \textbf{$<$0.001} & \textbf{$<$0.001} & 13.72 \\
+\midrule
+META & Historical  & 75  & 72.2 & 2.60 & 0.740 & \textbf{0.016} & 0.051 & 18.26 \\
+     & Gaussian    & 78  & 72.2 & 2.70 & 0.495 & \textbf{$<$0.001} & \textbf{$<$0.001} & 18.32 \\
+     & Student-$t$ & 89  & 72.2 & 3.08 & 0.053 & \textbf{$<$0.001} & \textbf{$<$0.001} & 18.28 \\
+\midrule
+JPM  & Historical  & 83  & 72.2 & 2.87 & 0.208 & \textbf{$<$0.001} & \textbf{$<$0.001} & 13.02 \\
+     & Gaussian    & 95  & 72.2 & 3.29 & \textbf{0.009} & \textbf{$<$0.001} & \textbf{$<$0.001} & 13.21 \\
+     & Student-$t$ & 92  & 72.2 & 3.19 & \textbf{0.023} & \textbf{$<$0.001} & \textbf{$<$0.001} & 13.30 \\
+\bottomrule
+\end{tabular}
+\caption{VaR backtest at $\alpha=97.5\%$ (bold: rejection at 5\%).}
+\label{tab:bt975}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Stock & Method & Exc. & Exp. & Hit (\%) & Kupiec & Indep. & Cond.\ cov. & Pinball (bp) \\
+\midrule
+AAPL & Historical  & 41 & 28.88 & 1.42 & \textbf{0.033} & 0.138 & \textbf{0.034} & 7.24 \\
+     & Gaussian    & 62 & 28.88 & 2.15 & \textbf{$<$0.001} & \textbf{0.012} & \textbf{$<$0.001} & 7.66 \\
+     & Student-$t$ & 41 & 28.88 & 1.42 & \textbf{0.033} & 0.138 & \textbf{0.034} & 7.21 \\
+\midrule
+META & Historical  & 40 & 28.88 & 1.39 & \textbf{0.049} & 0.125 & \textbf{0.045} & 10.37 \\
+     & Gaussian    & 52 & 28.88 & 1.80 & \textbf{$<$0.001} & \textbf{0.002} & \textbf{$<$0.001} & 10.67 \\
+     & Student-$t$ & 38 & 28.88 & 1.32 & 0.104 & 0.102 & 0.070 & 10.50 \\
+\midrule
+JPM  & Historical  & 42 & 28.88 & 1.45 & \textbf{0.022} & \textbf{$<$0.001} & \textbf{$<$0.001} & 7.22 \\
+     & Gaussian    & 64 & 28.88 & 2.22 & \textbf{$<$0.001} & \textbf{$<$0.001} & \textbf{$<$0.001} & 7.58 \\
+     & Student-$t$ & 47 & 28.88 & 1.63 & \textbf{0.002} & \textbf{$<$0.001} & \textbf{$<$0.001} & 7.35 \\
+\bottomrule
+\end{tabular}
+\caption{VaR backtest at $\alpha=99\%$ (bold: rejection at 5\%).}
+\label{tab:bt99}
+\end{table}
+
+\textbf{Coverage (Kupiec).} At 97.5\%, historical simulation passes for all three stocks ($p=0.11$, $0.74$, $0.21$). The Gaussian and Student-$t$ models fail for AAPL ($p<0.001$) and JPM ($p=0.009$ and $0.023$); for META the Gaussian model passes ($p=0.49$) and the Student-$t$ model is borderline ($p=0.053$). At 99\%, coverage is rejected in 8 of the 9 cases; the only model that passes is the Student-$t$ model for META (38 exceptions against 28.9, $p=0.104$). On AAPL at 99\%, historical simulation and the Student-$t$ model give identical test results (41 exceptions each, apparently on the same days). The Gaussian model is the worst at 99\%, with 1.8 to 2.2 times the expected number of exceptions (62, 52 and 64 against 28.9). In every case the hit rate is above the nominal rate: no method is too conservative.
+
+\textbf{Independence (Christoffersen).} At 97.5\% independence is rejected for all nine stock--method pairs ($p$ between $0.016$ and $4\times10^{-8}$): exceptions arrive in clusters, which is consistent with the volatility clustering of Question~1, since a model estimated on 504 equally weighted days reacts slowly when volatility jumps. At 99\% independence is rejected for the Gaussian model on all three stocks and for all three models on JPM, but not for historical simulation and the Student-$t$ model on AAPL and META ($p$ between $0.10$ and $0.14$), partly because they produce fewer exceptions, which makes dependence harder to detect.
+
+\textbf{Disagreement between Kupiec and conditional coverage.} At 97.5\% there are four cases where Kupiec does not reject but conditional coverage does: historical simulation on AAPL and JPM, and the Gaussian and Student-$t$ models on META. In each of them the independence test also rejects ($p_{\mathrm{ind}}\le 0.005$ for AAPL, META Gaussian and META Student-$t$, and $4\times10^{-8}$ for JPM), while the frequency is acceptable, so the failure mode is clustering of the exceptions and not their number. Historical simulation on META is a borderline case: independence rejects alone ($p=0.016$) while conditional coverage is just above 5\% ($p=0.051$). At 99\% there is no such case: the models that Kupiec rejects and that pass independence (AAPL historical and Student-$t$, META historical) are rejected by conditional coverage because of the exception frequency, and the other rejections come from both parts.
+
+\textbf{Pinball loss.} The pinball loss ranks the methods but does not test any of them. At 97.5\% historical simulation has the lowest loss for all three stocks, and the Gaussian model is the highest for AAPL and META (the Student-$t$ model for JPM). At 99\% the lowest loss is Student-$t$ for AAPL (7.21 against 7.24 for historical simulation) and historical simulation for META and JPM; the Gaussian model is last for all three. The differences between methods are small, of the order of 0.1 to 0.4\,bp.
+
+\subsection{Acerbi--Sz\'ekely Z Test}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llccc}
+\toprule
+Stock & Method & $Z$ & $p$-value & Mean FZ score \\
+\midrule
+AAPL & Historical  & 0.248 & \textbf{0.0115}   & $-2.910$ \\
+     & Gaussian    & 0.780 & \textbf{$<$0.0001} & $-2.834$ \\
+     & Student-$t$ & 0.372 & \textbf{0.0066}   & $-2.900$ \\
+\midrule
+META & Historical  & 0.125 & 0.1169            & $-2.617$ \\
+     & Gaussian    & 0.495 & \textbf{$<$0.0001} & $-2.537$ \\
+     & Student-$t$ & 0.329 & \textbf{0.0106}   & $-2.596$ \\
+\midrule
+JPM  & Historical  & 0.250 & \textbf{0.0108}   & $-2.959$ \\
+     & Gaussian    & 0.732 & \textbf{$<$0.0001} & $-2.862$ \\
+     & Student-$t$ & 0.351 & \textbf{0.0113}   & $-2.914$ \\
+\bottomrule
+\end{tabular}
+\caption{ES backtest at $\alpha=97.5\%$: Acerbi--Sz\'ekely $Z$ with simulated $p$-value ($M=10\,000$) and average Fissler--Ziegel score.}
+\label{tab:es975}
+\end{table}
+
+$Z$ is positive for all nine pairs, so the realised losses beyond the VaR, scaled by the forecast ES, are larger than the models predict (too many exceptions, too large ones, or both). The Gaussian model is rejected for all three stocks ($p<10^{-4}$ for all three), with $Z$ between 0.49 and 0.78: for AAPL, the scaled tail losses are 1.78 times what the model expects. This is the combined effect of its low ES forecasts and of its excess of exceptions (105 against 72.2 for AAPL). The Student-$t$ model is rejected at the 1.5\% level for all three stocks ($p$ between $0.007$ and $0.011$). Historical simulation has the smallest $Z$ and is rejected at 5\% for AAPL ($p=0.012$) and JPM ($p=0.011$), but not for META ($p=0.117$); it is the only (stock, method) pair that passes the $Z$ test. As historical simulation draws from a discrete distribution, $\mathbb E[Z]=0$ holds for it only approximately.
+
+\textbf{Why does the simulated null distribution depend on the method?} The null distribution of $Z$ is obtained by simulating losses from each method's forecast distribution. Historical simulation uses the empirical distribution of past losses, while the Gaussian and Student-$t$ models use their respective fitted distributions. Since these distributions differ, particularly in their tails, the simulated values of $Z$ also differ. Therefore, each method has its own null distribution and corresponding critical values.
+
+\subsection{Fissler--Ziegel Score and Diebold--Mariano Test}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccccc}
+\toprule
+Stock & Best & Second & Third & $\bar S_{\mathrm{best}}-\bar S_{\mathrm{second}}$ & DM statistic & $p$-value \\
+\midrule
+AAPL & Historical & Student-$t$ & Gaussian & $-0.0107$ & $-1.01$ & 0.311 \\
+META & Historical & Student-$t$ & Gaussian & $-0.0218$ & $-1.36$ & 0.175 \\
+JPM  & Historical & Student-$t$ & Gaussian & $-0.0446$ & $-2.59$ & \textbf{0.0096} \\
+\bottomrule
+\end{tabular}
+\caption{Ranking by average Fissler--Ziegel score at $\alpha=97.5\%$ (lower is better) and Diebold--Mariano test between the best and the second-best method (Newey--West, 10 lags).}
+\label{tab:dm_q3}
+\end{table}
+
+For all three stocks the ranking is the same: historical simulation first, Student-$t$ second and Gaussian last. The difference between the best and the second-best method is significant only for JPM ($\mathrm{DM}=-2.59$, $p=0.0096$); for AAPL ($p=0.311$) and META ($p=0.175$) the data do not allow us to separate them.
+
+\textbf{What the test says, and what it does not.} The Diebold--Mariano test checks the null hypothesis $\mathbb E[d_t]=0$, that the two methods have the same expected Fissler--Ziegel score on this evaluation sample, with a long-run variance (Newey--West) that accounts for the autocorrelation of the daily score differences $d_t$. For JPM it says that the historical simulation forecasts of the pair (VaR, ES) have a lower expected score than the Student-$t$ ones. It does not say that historical simulation is correct: it fails the independence test for all three stocks and the $Z$ test for AAPL and JPM, so the ranking only says that it is the least wrong of the three. A non-significant difference (AAPL, META) does not mean that the two methods are equivalent, only that the sample is too short or too noisy to separate them. The test is also about one score: if both models are misspecified, another strictly consistent score could rank them differently, and the joint score mixes the accuracy of the VaR and of the ES, so it does not say which of the two components drives the difference.
+
+\section{AR-GARCH Conditional VaR and ES}
+
+\subsection{Mean Model}
+
+\subsubsection{AR Order Selection}
+
+For each stock, we fit AR($p$) models with constant innovation variance by
+Gaussian quasi-maximum likelihood for $p=0,1,2,3$. We condition on the first
+three returns in every fit, so all information criteria are based on the same
+$3{,}389$ observations. Table~\ref{tab:q4_ar_order} shows that BIC selects
+AR(0) for AAPL and META and AR(2) for JPM. AIC selects AR(1) for AAPL and META
+and agrees with BIC for JPM. We use the BIC-selected orders throughout
+Question~4.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{crrrrrr}
+\toprule
+& \multicolumn{2}{c}{AAPL} & \multicolumn{2}{c}{META}
+& \multicolumn{2}{c}{JPM} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$p$ & AIC & BIC & AIC & BIC & AIC & BIC \\
+\midrule
+0 & 13524.67 & \textbf{13536.93} & 15579.30 & \textbf{15591.56}
+  & 12940.81 & 12953.07 \\
+1 & \textbf{13520.62} & 13539.01 & \textbf{15578.69} & 15597.07
+  & 12922.65 & 12941.04 \\
+2 & 13522.27 & 13546.78 & 15580.67 & 15605.18
+  & \textbf{12913.46} & \textbf{12937.97} \\
+3 & 13522.88 & 13553.52 & 15580.33 & 15610.97
+  & 12915.03 & 12945.67 \\
+\bottomrule
+\end{tabular}
+\caption{AR order selection. Bold values mark the minimum of each criterion.}
+\label{tab:q4_ar_order}
+\end{table}
+
+\subsubsection{Parameter Estimation}
+
+The mean equation is
+$\mu_t=\mu+\sum_{i=1}^{p}\phi_i(R_{t-i}-\mu)$ and
+$\varepsilon_t=R_t-\mu_t$. We recover the unconditional mean from the
+intercept reported by \texttt{arch} using
+$\hat\mu=\hat c/(1-\sum_{i=1}^{p}\hat\phi_i)$.
+Table~\ref{tab:q4_ar_parameters} reports robust standard errors. For
+$\hat\mu$, we use the delta method with the joint covariance matrix of the
+intercept and AR coefficients.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{lcccc}
+\toprule
+Stock & Selected $p$ & $\hat\mu$ (\%) & $\hat\phi_1$ & $\hat\phi_2$ \\
+\midrule
+AAPL & 0 & $0.0858\;(0.0306)$ & -- & -- \\
+META & 0 & $0.0874\;(0.0414)$ & -- & -- \\
+JPM  & 2 & $0.0687\;(0.0275)$ & $-0.0726\;(0.0431)$ & $0.0574\;(0.0360)$ \\
+\bottomrule
+\end{tabular}
+\caption{Estimates for the selected AR models. Robust standard errors are in
+parentheses. Means and their standard errors are in percentage points.}
+\label{tab:q4_ar_parameters}
+\end{table}
+
+\subsubsection{Residual Diagnostics}
+
+Table~\ref{tab:q4_lb} reports Ljung--Box tests at $H=10$. For the AR fits, we
+use $10-p$ reference degrees of freedom for $\hat\varepsilon_t$ and 10 for
+$\hat\varepsilon_t^2$. Both tests reject at 5\% for every stock, with much
+larger squared-residual statistics for AAPL and JPM. The results for
+$\hat\varepsilon_t^2$ point to dependence in volatility and undermine the
+i.i.d.\ assumption used for the reference distribution of the test on
+$\hat\varepsilon_t$. The raw-residual rejections therefore provide
+insufficient evidence that the selected AR orders are wrong.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+& \multicolumn{4}{c}{AR residuals}
+& \multicolumn{4}{c}{Gaussian GARCH standardized residuals} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+& \multicolumn{2}{c}{$\hat\varepsilon_t$}
+& \multicolumn{2}{c}{$\hat\varepsilon_t^2$}
+& \multicolumn{2}{c}{$\hat z_t$}
+& \multicolumn{2}{c}{$\hat z_t^2$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Stock & $Q_{\mathrm{LB}}$ & $p$-value & $Q_{\mathrm{LB}}$ & $p$-value
+      & $Q_{\mathrm{LB}}$ & $p$-value & $Q_{\mathrm{LB}}$ & $p$-value \\
+\midrule
+AAPL & 64.23 & \textbf{$<0.001$} & 861.02  & \textbf{$<0.001$}
+     & 15.30 & 0.122 & 3.96 & 0.861 \\
+META & 19.81 & \textbf{0.031}    & 19.33   & \textbf{0.036}
+     & 10.26 & 0.418 & 1.32 & 0.995 \\
+JPM  & 64.45 & \textbf{$<0.001$} & 2300.42 & \textbf{$<0.001$}
+     & 6.01  & 0.647 & 4.84 & 0.775 \\
+\bottomrule
+\end{tabular}
+\caption{Ljung--Box tests at lag 10 before and after GARCH filtering. Bold
+$p$-values indicate rejection at 5\%.}
+\label{tab:q4_lb}
+\end{table}
+
+\subsection{Variance Model}
+
+We fit AR($p$)--GARCH(1,1) on the full sample with the selected $p$, using
+Gaussian and standardized Student-$t$ innovations. The conditional variance
+obeys
+\[
+\varepsilon_t=\sigma_t Z_t,\qquad
+\sigma_t^2=\alpha_0+\alpha_1\varepsilon_{t-1}^2
+                     +\beta_1\sigma_{t-1}^2,
+\]
+where $Z_t$ has mean zero and unit variance. The lagged shock is the
+squared innovation $\varepsilon_{t-1}^2$. We use the default \texttt{arch}
+backcast to initialize the variance recursion. It is a weighted average of
+the first up to 75 squared residuals, with normalized weights proportional
+to $0.94^j$ for $j=0,1,\ldots$.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+Stock & Innovations & $\hat\mu$ (\%) & $\hat\phi_1$ & $\hat\phi_2$
+& $\hat\alpha_0$ & $\hat\alpha_1$ & $\hat\beta_1$ & $\hat\nu$ & AIC & BIC \\
+\midrule
+AAPL & Gaussian    & 0.1383 & --      & --     & 0.1480 & 0.0924 & 0.8590
+     & --   & 12934.01 & 12958.53 \\
+     & Student-$t$ & 0.1278 & --      & --     & 0.1101 & 0.0968 & 0.8740
+     & 4.32 & 12565.41 & 12596.05 \\
+\midrule
+META & Gaussian    & 0.0727 & --      & --     & 0.8339 & 0.1643 & 0.7200
+     & --   & 15306.27 & 15330.78 \\
+     & Student-$t$ & 0.1308 & --      & --     & 0.0424 & 0.0324 & 0.9595
+     & 3.72 & 14179.53 & 14210.17 \\
+\midrule
+JPM  & Gaussian    & 0.1053 & 0.0082  & 0.0198 & 0.1442 & 0.1017 & 0.8358
+     & --   & 12021.61 & 12058.38 \\
+     & Student-$t$ & 0.1084 & -0.0148 & 0.0158 & 0.1243 & 0.1131 & 0.8386
+     & 4.74 & 11693.50 & 11736.39 \\
+\bottomrule
+\end{tabular}
+\caption{Full-sample AR--GARCH fits. Returns are in percentage points for
+estimation, so $\hat\alpha_0$ is in squared percentage points.}
+\label{tab:q4_garch_fits}
+\end{table}
+
+Both AIC and BIC favor Student-$t$ innovations for all three stocks. The
+estimated degrees of freedom range from 3.72 to 4.74, suggesting heavy tails
+even after accounting for time-varying volatility. All six diagnostic fits
+satisfy $\hat\alpha_1+\hat\beta_1<1$.
+
+For the Gaussian fits, we repeat the tests on
+$\hat z_t=(R_t-\hat\mu_t)/\hat\sigma_t$ and $\hat z_t^2$, using $10-p$ and
+8 reference degrees of freedom, respectively. The squared-residual
+$p$-values range from 0.775 to 0.995, so the filter removes the serial
+dependence detected at these lags. This supports the use of the approximate
+reference distribution for the test on $\hat z_t$, although it does not
+establish that the innovations are i.i.d. The test on $\hat z_t$ does not
+reject for any stock. The contrast with the raw-residual results is
+consistent with unmodelled volatility driving the earlier rejections.
+
+\subsection{Rolling Forecasts and Backtesting}
+
+We hold the selected AR order fixed and re-estimate both models every
+21 trading days on the preceding 504 returns. The full-sample fits above
+serve as diagnostics, while the rolling fits supply the forecast parameters.
+On a refit date, the last in-window residual and conditional variance
+initialize the one-step forecast. Between refits, parameters stay fixed and
+the variance recursion advances daily using the newly observed residual
+after the corresponding forecast has been issued.
+
+For the loss $L_t=-R_t$, let $q_\alpha$ and $e_\alpha$ denote the upper
+$\alpha$-quantile and tail mean of a unit-variance innovation. Symmetry of
+both innovation laws gives
+\[
+\widehat{\mathrm{VaR}}_{t,\alpha}
+  =-\hat\mu_t+\hat\sigma_tq_\alpha,\qquad
+\widehat{\mathrm{ES}}_{t,\alpha}
+  =-\hat\mu_t+\hat\sigma_te_\alpha .
+\]
+For Gaussian innovations,
+$q_\alpha=\Phi^{-1}(\alpha)$ and
+$e_\alpha=\phi(q_\alpha)/(1-\alpha)$. For Student-$t$ innovations, let
+$q=T_\nu^{-1}(\alpha)$ be the ordinary Student-$t$ quantile,
+$g_\nu$ its density, and $c_\nu=\sqrt{(\nu-2)/\nu}$. Then
+$q_\alpha=c_\nu q$ and
+$e_\alpha=c_\nu g_\nu(q)(\nu+q^2)/[(1-\alpha)(\nu-1)]$.
+Forecasts are converted back to log-loss units before backtesting.
+
+There are 138 scheduled refits per stock and innovation law. All optimizers
+reported convergence, but 19 of the 828 fits violated the parameter
+constraints. We kept the last admissible fit and continued advancing its
+variance state in these cases. The Gaussian and Student-$t$ counts were
+$(1,4)$ for AAPL, $(11,3)$ for META and $(0,0)$ for JPM. The combined
+backtesting tables in the appendix report VaR tests at 97.5\% and 99\%
+and ES tests at 97.5\%, based on the same $2{,}888$ forecast days as
+Question~3.
+
+\subsection{Comparison of Results}
+
+\textbf{Exception independence.}
+At 97.5\%, the independence test rejects all nine unconditional
+stock--method pairs. After GARCH filtering, neither innovation law is
+rejected for AAPL or META, while both are still rejected for JPM. At 99\%,
+both GARCH variants again avoid rejection for AAPL and META. The
+Gaussian GARCH result for AAPL is close to the threshold
+($p_{\mathrm{ind}}=0.0543$), and conditional coverage still rejects.
+For JPM, both GARCH variants are rejected by the independence test at
+both levels, although their independence $p$-values exceed those of
+the unconditional models.
+
+\textbf{Coverage and pinball loss.}
+At 97.5\%, switching from Gaussian to Student-$t$ GARCH raises the Kupiec
+$p$-value for AAPL and JPM, with both still rejected. For META the
+$p$-value falls from 0.170 to 0.110 and coverage is not rejected for either
+variant. At 99\%, Student-$t$ innovations raise the Kupiec $p$-value for
+all three stocks. Coverage is no longer rejected for META ($p=0.146$)
+or JPM ($p=0.072$), while AAPL still has too many exceptions
+(46 versus 28.88 expected, $p=0.0032$). For JPM, conditional coverage
+still rejects because the independence test also rejects. Student-$t$
+GARCH has the lowest pinball loss among the five methods for every
+stock at both levels.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrr}
+\toprule
+Method & AAPL & META & JPM \\
+\midrule
+Historical simulation & $-2.910$ (3) & $-2.617$ (2) & $-2.959$ (3) \\
+Gaussian              & $-2.834$ (5) & $-2.537$ (5) & $-2.862$ (5) \\
+Student-$t$           & $-2.900$ (4) & $-2.596$ (3) & $-2.914$ (4) \\
+Gaussian GARCH        & $-2.993$ (2) & $-2.571$ (4) & $-3.083$ (2) \\
+Student-$t$ GARCH     & $\mathbf{-3.050}$ (1) & $\mathbf{-2.640}$ (1)
+                      & $\mathbf{-3.131}$ (1) \\
+\bottomrule
+\end{tabular}
+\caption{Mean Fissler--Ziegel scores at 97.5\%. Ranks are in parentheses,
+with the lowest score ranked first.}
+\label{tab:q4_fz_ranks}
+\end{table}
+
+\textbf{Joint VaR--ES accuracy.}
+Student-$t$ GARCH ranks first on the Fissler--Ziegel score for all three
+stocks, and historical simulation is the best unconditional method.
+We apply the two-sided Diebold--Mariano test to the daily score
+difference, computed as Student-$t$ GARCH minus historical simulation,
+with Newey--West standard errors and 10 lags. The mean difference is
+negative for all three stocks, but the improvement is statistically
+significant at 5\% only for AAPL.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Stock & Mean score difference & DM statistic & DM $p$-value
+      & $Z$ & $p_Z$ \\
+\midrule
+AAPL & $-0.1400$ & $-2.751$ & \textbf{0.0060} & 0.306 & \textbf{0.0108} \\
+META & $-0.0230$ & $-0.587$ & 0.5569          & 0.351 & \textbf{0.0057} \\
+JPM  & $-0.1724$ & $-1.755$ & 0.0793          & 0.343 & \textbf{0.0030} \\
+\bottomrule
+\end{tabular}
+\caption{Diebold--Mariano comparison of Student-$t$ GARCH against historical
+simulation at 97.5\%, and Acerbi--Sz\'ekely results for Student-$t$ GARCH.
+Bold $p$-values indicate rejection at 5\%.}
+\label{tab:q4_dm_z}
+\end{table}
+
+\textbf{ES calibration.}
+Despite ranking first, Student-$t$ GARCH is rejected by the
+Acerbi--Sz\'ekely test for all three stocks
+(Table~\ref{tab:q4_dm_z}). Its positive $Z$ statistics indicate that the
+realized losses beyond VaR, relative to the forecast ES, were larger in
+aggregate than predicted. The joint score ranks relative forecast
+accuracy, while the $Z$ test assesses calibration.
+
+
+\section{Quantile Regression}
+
+
+\subsection{Rolling Estimation and Quantile Crossing}
+
+For each stock and each level $\alpha\in\{0.975,0.99\}$, we model the conditional
+$\alpha$-quantile of the loss as
+$q_\alpha(x_{s-1})=\beta_0+\beta_1|R_{s-1}|+\beta_2\hat\sigma_{20,s-1}$, where
+$\hat\sigma_{20,s-1}$ is the sample standard deviation of $R_{s-20},\dots,R_{s-1}$.
+Both features use information up to day $s-1$ only. At each refit date $t$, the
+coefficients minimize the summed pinball loss over the pairs $(x_{s-1},L_s)$,
+$s=t-504,\dots,t-1$, after dropping the pairs whose features are not yet defined
+(484 pairs in the first window). We use \texttt{QuantReg} from \texttt{statsmodels}
+with a constant column. The model is re-estimated every 21 trading days from the
+first forecast day, which gives 138 refits per stock and level. Between two refits
+the coefficients are kept and the forecast
+$\widehat{\mathrm{VaR}}_{t,\alpha}=\hat\beta_0+\hat\beta^\top x_{t-1}$ is updated
+every day with the new features. Out of the $3\times2\times138=828$ refits, 3
+reached the iteration limit of the solver (5{,}000 iterations); we kept the
+coefficients returned at that point. The backtest results are reported in the
+combined VaR tables (Appendix~A).
+
+\paragraph{Quantile crossing.} The 99\% forecast lies below the 97.5\% forecast on
+43 days for AAPL (1.5\% of the 2{,}888 forecast days), 186 days for META (6.4\%) and
+105 days for JPM (3.6\%). Crossing is possible because the two quantiles are
+estimated by two separate regressions with different slopes: nothing forces
+$\hat q_{0.99}(x)\ge\hat q_{0.975}(x)$, in particular when the features take values
+far from those observed in the estimation window. It is most frequent for META,
+whose largest losses are isolated jumps, mostly around earnings announcements. Such
+jumps make $|R_{t-1}|$ spike for one day and $\hat\sigma_{20}$ stay inflated for 20
+days, and they make the coefficients unstable. Two fixes are possible. The simplest
+is rearrangement, $\widehat{\mathrm{VaR}}_{0.99}\leftarrow
+\max\big(\widehat{\mathrm{VaR}}_{0.99},\widehat{\mathrm{VaR}}_{0.975}\big)$, i.e.\
+sorting the estimated quantiles, which yields a quantile curve closer to the true
+one. Alternatively, the two
+quantiles can be estimated jointly under a non-crossing constraint
+$\hat q_{0.99}(x_{s-1})\ge\hat q_{0.975}(x_{s-1})$ on the training points. The
+tables report the  forecasts.
+
+\subsection{Model Comparison}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{llrrrrrr}
+\toprule
+$\alpha$ & Stock & Historical & Gaussian & Student-$t$ & GARCH-N & GARCH-$t$ & QR \\
+\midrule
+0.975 & AAPL & 13.60 & 13.75 & 13.72 & 12.41 & \textbf{12.26} & 12.88 \\
+      & META & 18.26 & 18.32 & 18.28 & 18.08 & \textbf{17.67} & 18.74 \\
+      & JPM  & 13.02 & 13.21 & 13.30 & 11.21 & \textbf{11.12} & 11.54 \\
+\midrule
+0.99  & AAPL &  7.24 &  7.66 &  7.21 &  6.50 & \textbf{6.17}  &  6.50 \\
+      & META & 10.37 & 10.67 & 10.50 & 10.26 & \textbf{10.04} & 10.82 \\
+      & JPM  &  7.22 &  7.58 &  7.35 &  6.05 & \textbf{5.76}  &  5.84 \\
+\bottomrule
+\end{tabular}
+\caption{Average out-of-sample pinball loss (bp) of the six VaR methods
+(lowest in bold). Full backtest results in Appendix~A.}
+\label{tab:q5_pinball}
+\end{table}
+
+\paragraph{Against the unconditional methods.} For AAPL and JPM, the quantile
+regression improves on the three methods of Question~3 at both levels. Its pinball
+loss is lower in every case (Table~\ref{tab:q5_pinball}), and its exceptions
+cluster much less: at 97.5\%, the independence $p$-value rises from below $0.005$
+for the three unconditional methods to $0.245$ for AAPL, and from below $10^{-5}$ to
+$5\times10^{-4}$ for JPM (still a rejection). This is expected, since both features
+track recent volatility. Coverage remains an issue: at 97.5\%, Kupiec rejects for
+AAPL ($p=0.023$) and JPM ($p=0.031$). At 99\%, the model passes all three tests for
+AAPL, but fails independence and conditional coverage for JPM ($p=0.017$ and
+$0.008$). For META the picture is different. At 97.5\% the quantile regression
+passes all three tests ($p_{uc}=0.17$, $p_{ind}=0.35$, $p_{cc}=0.25$), but its
+pinball loss is the highest of all six methods. At 99\% it produces 51 exceptions
+against 28.9 expected (Kupiec $p=2\times10^{-4}$), and its pinball loss is again the
+highest. The fact that META at 97.5\% passes every test but has the worst pinball
+loss illustrates the difference between the two evaluation questions of Part IV: a
+test checks whether one model is compatible with the data, while a score ranks
+competing models.
+
+\paragraph{Against the GARCH models.} The quantile regression does not beat the
+GARCH models. The GARCH model with Student-$t$ innovations has the lowest pinball
+loss in all six (stock, level) pairs, and the quantile regression ranks third
+(97.5\%, AAPL and JPM), second (99\%, AAPL and JPM) or last (META, both levels).
+Its independence $p$-values are of the same order as those of the GARCH models for
+JPM and META, since both condition on recent volatility; for AAPL at 97.5\% the
+GARCH exceptions are closer to independent ($p_{ind}=0.94$ and $0.99$ against
+$0.25$), although none of the three is rejected.
+
+\paragraph{In-sample versus out-of-sample.} The quantile regression minimizes the
+pinball loss within each training window, yet it does not have the lowest pinball
+loss out of sample. There are four reasons. First, the estimate rests on very few
+informative points: a 504-day window contains on average about $12.6$ losses beyond
+the 97.5\% quantile and $5$ beyond the 99\% quantile, so the coefficients are noisy,
+especially at 99\%. The GARCH model, in contrast, estimates its parameters from all
+observations and derives the quantile from the fitted distribution. Second, the
+family is restricted to a linear function of two features, whereas the GARCH model
+imposes a full volatility dynamic. Third, the coefficients are frozen for 21 days.
+Fourth, the data are not stationary, so the coefficients that minimize the loss in
+the training window are not those that minimize it in the following month.
+In-sample optimality is therefore no guarantee of out-of-sample optimality.
+
+\paragraph{Diebold--Mariano test.} We compare the quantile regression with the
+GARCH model of lower average pinball loss, which is the Student-$t$ GARCH in all six
+cases, by a Diebold--Mariano test on the daily pinball-loss differences
+$d_t=S^{\mathrm{pin}}_t(\mathrm{QR})-S^{\mathrm{pin}}_t(\text{GARCH-}t)$, with a
+Newey--West standard error (10 lags). A negative mean favours the quantile
+regression.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\begin{tabular}{llrrr}
+\toprule
+$\alpha$ & Stock & $\bar d$ (bp) & DM statistic & $p$-value \\
+\midrule
+0.975 & AAPL & 0.62 & 2.41 & 0.016 \\
+      & META & 1.07 & 3.65 & $<0.001$ \\
+      & JPM  & 0.42 & 1.01 & 0.310 \\
+\midrule
+0.99  & AAPL & 0.33 & 1.73 & 0.084 \\
+      & META & 0.77 & 2.56 & 0.010 \\
+      & JPM  & 0.07 & 0.35 & 0.728 \\
+\bottomrule
+\end{tabular}
+\caption{Diebold--Mariano test of equal pinball loss between the quantile
+regression and the Student-$t$ GARCH model
+($d_t=S^{\mathrm{pin}}_t(\mathrm{QR})-S^{\mathrm{pin}}_t(\text{GARCH-}t)$,
+Newey--West standard error with 10 lags; $\bar d>0$ favours the GARCH model).}
+\label{tab:q5_dm}
+\end{table}
+
+The mean difference is positive in all six cases: the GARCH model always has the
+lower average pinball loss. The difference is significant at 5\% for META at both
+levels ($p<0.001$ and $p=0.010$) and for AAPL at 97.5\% ($p=0.016$). It is not
+significant for AAPL at 99\% ($p=0.084$) or for JPM at either level ($p=0.31$ and
+$0.73$); for JPM at 99\% the two forecasts are practically indistinguishable
+($\bar d=0.07$\,bp). A non-significant difference does not mean that the two
+forecasts are equally good, only that the 2{,}888 days are not enough to separate
+them, which is expected at 99\%, where only about 29 exceptions are expected. Since
+the test compares expected scores, it says nothing about whether either model is
+correctly specified; the coverage tests above answer that question. For instance,
+for META at 97.5\% the quantile regression passes all three coverage tests, yet its
+expected pinball loss is significantly higher than that of the GARCH model.
+\paragraph{Is the answer the same for all three stocks?} No. For JPM the quantile
+regression is a clear improvement on the unconditional methods and statistically
+indistinguishable from the best GARCH model at both levels. For AAPL it also
+improves on the unconditional methods; it is significantly worse than the GARCH
+model at 97.5\% but not at 99\%. For META it is the worst of the six methods at
+both levels, and significantly worse than the GARCH model, because the large losses
+of META are jumps that the two volatility features cannot anticipate.
+
+\subsection{Model Selection and Validation}
+Model selection and validation. Choices such as the feature set (e.g. adding $R_{t-1},R_{t-2},R_{t-3}$) or the window length should be made on data that precede the evaluation period, i.e. on the 504 days of 2013–2014 only. Since this is exactly one training window, validation requires either a shorter training window (e.g. 252 days for estimation and 252 for validation) or a sequential scheme in which every choice for day $t$ uses only data before $t$. The split must respect time order (rolling-origin: estimate on the past, forecast the next days, move forward), not be random: returns are dependent through volatility clustering and the 20-day feature overlaps adjacent days, so a random split would leak information about the validation period into training and would not mimic the real task of forecasting the future in a changing environment. Candidates would be compared by their average out-of-sample pinball loss at the relevant $\alpha$, a strictly consistent score for VaR, with a Diebold–Mariano test for significance. The main obstacle is the scarcity of tail events: a 504-day window contains on average $504\times0.01\approx5$ losses beyond the 99\% quantile (12.6 at 97.5\%), and a 252-day validation sample only about 2.5 (6.3), so differences between variants at 99\% are statistically almost undetectable.
+
+Audit. The window length ($W=504$), the refit frequency (21 days), the distributions of the unconditional models and the quantile-regression features were fixed by the statement; none was tuned by us. The AR order of Question 4, however, was chosen by BIC on the full sample 2013–2026, and therefore used the evaluation period, as did the full-sample AIC/BIC comparison of the two innovation distributions (used only as a diagnostic, since both are backtested). All other choices of the rolling procedure (starting values, variance initialization, handling of failed refits) use only data in the current window. Finally, selecting the best method in Question 7 from the backtest tables is itself a selection on the evaluation period, so the performance of the selected method is optimistically biased; an untouched later sample would be needed to confirm it.
+
+\section{Extreme Value Theory}
+
+\subsection{Stationarity and GPD Interpretation}
+Our losses are not independent, since large losses come in clusters (Question~1).
+However, if the losses are stationary, a single GPD fit still correctly estimates
+the tail of their overall (unconditional) distribution, i.e.\ the excess distribution
+$F_u(x) = P(L_t - u \le x \mid L_t > u)$. The dependence only makes the estimates
+less precise: because extreme days cluster, the usual standard errors are too small.
+The fit also ignores volatility clustering, so its VaR and ES describe risk on an
+average day, not tomorrow's risk.
+
+\subsection{Mean Excess Function}
+
+The sample mean excess function
+$e_n(v) = \sum_i (L_i - v)\mathbf{1}\{L_i > v\} / \sum_i \mathbf{1}\{L_i > v\}$
+is the average excess of the losses above $v$. If the excesses over $u$ follow a
+GPD$(\xi,\beta)$ with $\xi < 1$, then $e(v) = \frac{\beta + \xi(v-u)}{1-\xi}$ for
+$v \ge u$, which is linear with slope $\xi/(1-\xi)$.
+
+
+
+With $u$ the empirical 95\% quantile (2.70\%, 3.37\% and 2.44\% for AAPL, META and JPM),
+each stock has $N_u = 170$ excesses. Above $u$, $e_n(v)$ increases roughly linearly for
+all three stocks, so a GPD with $\xi > 0$ (heavy tail) is plausible. The pattern is
+clearest for AAPL, while META dips slightly just above $u$ and JPM has a short plateau
+around 4\%. Beyond about 6\% the curves become jagged, because only a few losses remain
+above $v$, so this part is not informative.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{fig_Q6b_mean_excess.png}
+    \caption{Sample mean excess function for $v \in [0, 8\%]$. The dashed red line is the
+empirical 95\% quantile $u$.}
+    \label{fig:q6_mean_excess}
+\end{figure}
+
+\subsection{GPD Estimation and Tail Diagnostics}
+
+For each stock, we fit a GPD by maximum likelihood to the $N_u = 170$ excesses
+$L_t - u$, with the location fixed at 0. Table~\ref{tab:q6_gpd} gives the estimates,
+and Figure~\ref{fig:q6_tail} compares the fitted tail with the empirical one.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\begin{tabular}{lcccccc}
+\hline
+ & $u$ & $N_u$ & $\hat\xi$ (s.e.) & $\hat\beta$ (s.e.) & $1/\hat\xi$ & $E[L^4]<\infty$ \\
+\hline
+AAPL & 0.0270 & 170 & 0.179 (0.090) & 0.0121 (0.0014) & 5.58 & yes \\
+META & 0.0337 & 170 & 0.256 (0.096) & 0.0149 (0.0018) & 3.91 & no \\
+JPM  & 0.0244 & 170 & 0.269 (0.097) & 0.0097 (0.0012) & 3.71 & no \\
+\hline
+\end{tabular}
+\caption{GPD fit to the excesses over the empirical 95\% quantile. Asymptotic standard errors in parentheses; the last column is $\hat\xi<1/4$.}
+\label{tab:q6_gpd}
+\end{table}
+
+
+\noindent\textbf{Fit:} The GPD matches the empirical tail well for all three stocks, almost
+perfectly for AAPL. For META and JPM, there are small gaps in the bend of the curve
+and among the few largest losses.
+\\
+\textbf{Shape:} $\hat\xi > 0$ for all three stocks, so their tails are heavy, as the
+mean excess plots suggested. META and JPM have the heaviest tails, AAPL the lightest.
+\\
+\textbf{Moments:} For a GPD with $\xi>0$, $E[L^k]=\infty$ if and only if $k\ge 1/\xi$ (Part~06, p.~225), so $E[L^k]$ is finite only if $k < 1/\xi$.
+\begin{itemize}
+  \item Mean, ES and variance: finite for all three stocks, since $1/\hat\xi > 2$.
+  \item Fourth moment: finite only if $1/\hat\xi > 4$, i.e.\ for AAPL (5.58), but not
+  for META (3.91) or JPM (3.71).
+\end{itemize}
+The Ljung--Box test on $R_t^2$ and the Jarque--Bera test of Question~1 assume a finite
+fourth moment, so their results are reliable for AAPL but less so for META and JPM.
+Since $\hat\xi$ for META and JPM is close to $1/4$, with standard errors of 0.096 and 0.097,
+this split is indicative rather than certain.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{fig_Q6c_GPD_tail.png}
+    \caption{Empirical tail of the excesses, $1 - F_u(x-u)$, against the fitted GPD tail,
+for $x \ge u$.}
+    \label{fig:q6_tail}
+\end{figure}
+\subsection{Extreme VaR and ES Estimation}
+\textbf{Tail estimator.} For $x > u$, the tail splits exactly as
+\[
+\bar F(x) = P(L > u)\,P(L > x \mid L > u) = \bar F(u)\,\bar F_u(x-u).
+\]
+We estimate $\bar F(u)$ by the fraction of losses above the threshold, $N_u/n$, and
+$\bar F_u$ by the fitted GPD, $\bar G_{\xi,\beta}(y) = (1 + \xi y/\beta)^{-1/\xi}$.
+This gives
+\[
+\hat{\bar F}(x) = \frac{N_u}{n}\left(1 + \xi\,\frac{x-u}{\beta}\right)^{-1/\xi},
+\qquad x > u.
+\]
+
+\noindent\textbf{VaR:} The VaR solves $\hat{\bar F}(\mathrm{VaR}_\alpha) = 1-\alpha$:
+\[
+\left(1 + \xi\,\frac{\mathrm{VaR}_\alpha - u}{\beta}\right)^{-1/\xi} = \frac{n}{N_u}(1-\alpha)
+\;\Longrightarrow\;
+\mathrm{VaR}_\alpha = u + \frac{\beta}{\xi}\left[\left(\frac{n}{N_u}(1-\alpha)\right)^{-\xi} - 1\right].
+\]
+
+\noindent\textbf{ES:} For a continuous loss, $\mathrm{ES}_\alpha = E[L \mid L > \mathrm{VaR}_\alpha]
+= \mathrm{VaR}_\alpha + e(\mathrm{VaR}_\alpha)$, where $e$ is the mean excess function.
+For a GPD with $\xi < 1$, $e(v) = \frac{\beta + \xi(v-u)}{1-\xi}$ for $v \ge u$. Since
+$\mathrm{VaR}_\alpha > u$,
+\[
+\mathrm{ES}_\alpha = \mathrm{VaR}_\alpha + \frac{\beta + \xi(\mathrm{VaR}_\alpha - u)}{1-\xi}
+= \frac{\mathrm{VaR}_\alpha}{1-\xi} + \frac{\beta - \xi u}{1-\xi}.
+\]
+
+\noindent\textbf{Results:} With $n = 3392$ and $N_u = 170$, Table~\ref{tab:q6_gpd_var_es} reports
+the estimates at $\alpha = 0.999$. At this level, historical simulation would rely on
+only $n(1-\alpha) = 3.39$ observations, i.e.\ three or four exceedances, which is too
+few for a reliable estimate; the GPD instead uses all 170 excesses to extrapolate the
+tail.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\begin{tabular}{lccc}
+\hline
+ & AAPL & META & JPM \\
+\hline
+VaR$_{0.999}$ & 0.0958 & 0.1339 & 0.0918 \\
+ES$_{0.999}$  & 0.1256 & 0.1883 & 0.1299 \\
+\hline
+\end{tabular}
+\caption{GPD estimates of the 99.9\% VaR and ES (log-loss units).}
+\label{tab:q6_gpd_var_es}
+\end{table}
+
+META has the largest extreme risk: a one-day log-loss of 13.4\% is exceeded on average
+once every 1000 days, and the average loss beyond it is 18.8\%. AAPL and JPM have a
+similar VaR (about 9.2--9.6\%), but JPM's ES is slightly higher, indicating a somewhat
+heavier tail beyond the VaR.
+\subsection{Gaussian, Student-t and GPD Comparison}
+We re-fit the Gaussian and Student-$t$ models of Question~2 on the full sample and
+extrapolate them to $\alpha = 0.999$. Table~\ref{tab:q6_comparison} compares them with
+the GPD estimates; the percentage difference is
+$\Delta = (\text{model} - \text{GPD})/\text{GPD} \times 100\%$.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccccc}
+\hline
+Stock & Model & VaR$_{0.999}$ & $\Delta$ VaR & ES$_{0.999}$ & $\Delta$ ES \\
+\hline
+AAPL & GPD         & 0.0958 & --       & 0.1256 & --       \\
+     & Gaussian    & 0.0541 & $-43.5\%$ & 0.0591 & $-53.0\%$ \\
+     & Student-$t$ & 0.1042 & $+8.8\%$  & 0.1517 & $+20.8\%$ \\
+\hline
+META & GPD         & 0.1339 & --       & 0.1883 & --       \\
+     & Gaussian    & 0.0736 & $-45.1\%$ & 0.0802 & $-57.4\%$ \\
+     & Student-$t$ & 0.1371 & $+2.4\%$  & 0.2027 & $+7.6\%$  \\
+\hline
+JPM  & GPD         & 0.0918 & --       & 0.1299 & --       \\
+     & Gaussian    & 0.0497 & $-45.8\%$ & 0.0542 & $-58.2\%$ \\
+     & Student-$t$ & 0.0948 & $+3.3\%$  & 0.1393 & $+7.2\%$  \\
+\hline
+\end{tabular}
+\caption{VaR and ES at $\alpha = 99.9\%$ from the GPD, Gaussian and Student-$t$ models,
+fitted on the full-sample log-losses, and percentage difference from the GPD.}
+\label{tab:q6_comparison}
+\end{table}
+
+The Gaussian model gives the lowest 99.9\% VaR and ES for all three stocks. Its VaR is
+43--46\% below the GPD VaR and its ES 53--58\% below the GPD ES: a thin-tailed model
+fitted to the whole distribution strongly underestimates extreme losses. The gap is
+larger for the ES than for the VaR, because the ES averages the losses beyond the VaR,
+where the Gaussian tail decays fastest.
+
+The Student-$t$ model is close to the GPD but slightly above it for all three stocks:
+its VaR is 2--9\% higher and its ES 7--21\% higher. The difference is largest for AAPL,
+where the fitted $t$ tail is heavier than the GPD tail estimated from the largest 5\%
+of losses. Since the GPD is fitted only to the tail, it is the most reliable estimate
+at this level; the Student-$t$ is a reasonable and slightly conservative approximation,
+while the Gaussian is not acceptable for extreme quantiles.
+
+
+\section{Recommendation}
+
+
+\newpage
+\appendix
+
+\section{Backtesting Tables}
+
+\subsection{VaR Backtests at 97.5\%}
+\subsection{VaR Backtests at 99\%}
+\subsection{ES Backtests at 97.5\%}
+
+\section{References}
+
+\end{document}
